@@ -10,12 +10,15 @@ import UIKit
 
 class NovaOcorrenciaView: ViewDefault {
     //MARK: - Closures
-    
+    var onTapCamera: (() -> Void)?
     
     //MARK: - Properties
     lazy var image: UIImageView = {
         let view = UIImageView()
         view.image = UIImage(named: "imagemCamera")
+        let tapGR = UITapGestureRecognizer(target: self, action: #selector(tapCamera))
+        view.addGestureRecognizer(tapGR)
+        view.isUserInteractionEnabled = true
         view.translatesAutoresizingMaskIntoConstraints = false
         return view
     }()
@@ -102,6 +105,12 @@ class NovaOcorrenciaView: ViewDefault {
     }
     
     //MARK: - Actions
+    @objc
+    private func tapCamera() {
+        self.onTapCamera?()
+    }
     
-    
+    func setImage(selectedImage: UIImage) {
+        image.image = selectedImage
+    }
 }

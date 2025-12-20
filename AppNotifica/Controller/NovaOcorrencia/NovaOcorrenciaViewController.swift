@@ -14,6 +14,11 @@ class NovaOcorrenciaViewController: ViewControllerDefault {
     //MARK: - Initialize
     lazy var novaOcorrenciaView: NovaOcorrenciaView = {
         let novaOcorrenciaView = NovaOcorrenciaView()
+        novaOcorrenciaView.onTapCamera = {
+            EscolherImagem().imageSelect(self) {
+                image in novaOcorrenciaView.setImage(selectedImage: image)
+            }
+        }
         return novaOcorrenciaView
     }()
     
