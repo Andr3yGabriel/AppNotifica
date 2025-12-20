@@ -9,6 +9,7 @@ import Foundation
 import UIKit
 
 class RegisterView: UIView {
+    //MARK: - Initialize
     // Construtor da View
     override init(frame: CGRect) {
         super.init(frame: frame) // Chama o frame da superclasse
@@ -16,6 +17,10 @@ class RegisterView: UIView {
         setupVisualElements() // Chama a função de inicialização dos componentes visuais na tela
     }
     
+    //MARK: - Closures
+    var onLoginTap: (() -> Void)?
+    
+    //MARK: - Properties
     // Cria a label abaixo da imagem do login
     var imageLabel = LabelDefault(text: "Entre com seu email e senha para se registrar.", font: UIFont.systemFont(ofSize: 22, weight: .regular))
     
@@ -52,6 +57,7 @@ class RegisterView: UIView {
         self.addSubview(underlineViewPassword)
         self.addSubview(underlineViewConfirmPassword)
         
+        loginButton.addTarget(self, action: #selector(loginTap), for: .touchUpInside)
         NSLayoutConstraint.activate([
             imageLabel.widthAnchor.constraint(equalToConstant: 100),
             imageLabel.topAnchor.constraint(equalTo: self.topAnchor, constant: 228),
@@ -107,5 +113,11 @@ class RegisterView: UIView {
     
     required init?(coder: NSCoder) {
         fatalError("init(coder:) has not been implemented")
+    }
+    
+    //MARK: - Actions
+    @objc
+    private func loginTap() {
+        onLoginTap?()
     }
 }

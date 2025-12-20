@@ -19,5 +19,13 @@ class RegisterCoordinator: Coordinator {
         let viewController = RegisterViewController()
         self.navigationController.pushViewController(viewController, animated: true)
         
+        viewController.onLoginTap = {
+            self.gotoLogin()
+        }
+    }
+    
+    func gotoLogin() {
+        let coordinator = LoginCoordinator(navigationController: self.navigationController)
+        coordinator.start()
     }
 }

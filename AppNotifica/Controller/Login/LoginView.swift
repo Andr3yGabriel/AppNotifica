@@ -9,6 +9,7 @@ import Foundation
 import UIKit
 
 class LoginView: UIView {
+    //MARK: - Initialize
     // Construtor da View
     override init(frame: CGRect) {
         super.init(frame: frame) // Chama o frame da superclasse
@@ -16,6 +17,10 @@ class LoginView: UIView {
         setupVisualElements() // Chama a função de inicialização dos componentes visuais na tela
     }
     
+    //MARK: - Closures
+    var onRegisterTap: (() -> Void)?
+    
+    //MARK: - Properties
     // Cria a imagem do login
     var imageLogin = ImageDefault(image: "logo-login")
     
@@ -49,6 +54,7 @@ class LoginView: UIView {
         self.addSubview(underlineViewEmail)
         self.addSubview(underlineViewPassword)
         
+        registerButton.addTarget(self, action: #selector(registerTap), for: .touchUpInside)
         NSLayoutConstraint.activate([
             imageLogin.widthAnchor.constraint(equalToConstant: 274.99),
             imageLogin.heightAnchor.constraint(equalToConstant: 82.64),
@@ -99,5 +105,11 @@ class LoginView: UIView {
     
     required init?(coder: NSCoder) {
         fatalError("init(coder:) has not been implemented")
+    }
+    
+    //MARK: - Actions:
+    @objc
+    private func registerTap() {
+        onRegisterTap?()
     }
 }
