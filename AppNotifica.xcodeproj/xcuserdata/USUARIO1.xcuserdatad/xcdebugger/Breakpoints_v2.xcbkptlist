@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Bucket
+   uuid = "DAFB8BA8-802C-45A6-90B6-67917DE6DE53"
+   type = "1"
+   version = "2.0">
+   <Breakpoints>
+      <BreakpointProxy
+         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
+         <BreakpointContent
+            uuid = "29E9C5E0-ABFC-4CE1-A97C-71E2DD34ED41"
+            shouldBeEnabled = "Yes"
+            ignoreCount = "0"
+            continueAfterRunningActions = "No"
+            filePath = "AppNotifica/Coordinator/RegisterCoordinator.swift"
+            startingColumnNumber = "9223372036854775807"
+            endingColumnNumber = "9223372036854775807"
+            startingLineNumber = "11"
+            endingLineNumber = "11"
+            landmarkName = "RegisterCoordinator"
+            landmarkType = "3">
+            <Locations>
+               <Location
+                  uuid = "29E9C5E0-ABFC-4CE1-A97C-71E2DD34ED41 - 461a58476a4f6b78"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "AppNotifica.RegisterCoordinator.deinit"
+                  moduleName = "AppNotifica.debug.dylib"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/USUARIO1/Documents/Estudos/AppNotifica/AppNotifica/Coordinator/RegisterCoordinator.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "0"
+                  endingLineNumber = "0">
+               </Location>
+               <Location
+                  uuid = "29E9C5E0-ABFC-4CE1-A97C-71E2DD34ED41 - a63ba57eaa572408"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "AppNotifica.RegisterCoordinator.__isolated_deallocating_deinit"
+                  moduleName = "AppNotifica.debug.dylib"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/USUARIO1/Documents/Estudos/AppNotifica/AppNotifica/Coordinator/RegisterCoordinator.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "0"
+                  endingLineNumber = "0">
+               </Location>
+               <Location
+                  uuid = "29E9C5E0-ABFC-4CE1-A97C-71E2DD34ED41 - 700ba883a49b70c7"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "AppNotifica.RegisterCoordinator.__deallocating_deinit"
+                  moduleName = "AppNotifica.debug.dylib"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/USUARIO1/Documents/Estudos/AppNotifica/AppNotifica/Coordinator/RegisterCoordinator.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "0"
+                  endingLineNumber = "0">
+               </Location>
+            </Locations>
+         </BreakpointContent>
+      </BreakpointProxy>
+   </Breakpoints>
+</Bucket>

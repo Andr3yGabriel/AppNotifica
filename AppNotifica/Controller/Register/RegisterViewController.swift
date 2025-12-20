@@ -8,15 +8,21 @@
 import Foundation
 import UIKit
 
-class RegisterViewController: UIViewController {
+class RegisterViewController: ViewControllerDefault {
     //MARK: - Closures
     var onLoginTap: (() -> Void)?
+    var onRegisterTap: (() -> Void)?
     
     //MARK: - Initialize
     lazy var registerView: RegisterView = {
         let registerView = RegisterView()
+        
         registerView.onLoginTap = {
             self.onLoginTap?()
+        }
+        
+        registerView.onRegisterTap = {
+            self.onRegisterTap?()
         }
         return registerView
     }()
@@ -28,6 +34,5 @@ class RegisterViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         self.title = "Registrar"
-        self.navigationController?.navigationBar.prefersLargeTitles = true
     }
 }

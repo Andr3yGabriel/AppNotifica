@@ -22,10 +22,19 @@ class LoginCoordinator: Coordinator {
         viewController.onRegisterTap = {
             self.gotoRegister()
         }
+        
+        viewController.onLoginTap = {
+            self.goToHome()
+        }
     }
     
     func gotoRegister() {
         let coordinator = RegisterCoordinator(navigationController: self.navigationController)
+        coordinator.start()
+    }
+    
+    func goToHome() {
+        let coordinator = HomeCoordinator(navigationController: self.navigationController)
         coordinator.start()
     }
 }

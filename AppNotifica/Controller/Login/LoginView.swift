@@ -19,6 +19,7 @@ class LoginView: UIView {
     
     //MARK: - Closures
     var onRegisterTap: (() -> Void)?
+    var onLoginTap: (() -> Void)?
     
     //MARK: - Properties
     // Cria a imagem do login
@@ -55,6 +56,7 @@ class LoginView: UIView {
         self.addSubview(underlineViewPassword)
         
         registerButton.addTarget(self, action: #selector(registerTap), for: .touchUpInside)
+        loginButton.addTarget(self, action: #selector(loginTap), for: .touchUpInside)
         NSLayoutConstraint.activate([
             imageLogin.widthAnchor.constraint(equalToConstant: 274.99),
             imageLogin.heightAnchor.constraint(equalToConstant: 82.64),
@@ -111,5 +113,10 @@ class LoginView: UIView {
     @objc
     private func registerTap() {
         onRegisterTap?()
+    }
+    
+    @objc
+    private func loginTap() {
+        onLoginTap?()
     }
 }

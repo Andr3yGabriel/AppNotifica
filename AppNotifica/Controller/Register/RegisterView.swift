@@ -19,6 +19,7 @@ class RegisterView: UIView {
     
     //MARK: - Closures
     var onLoginTap: (() -> Void)?
+    var onRegisterTap: (() -> Void)?
     
     //MARK: - Properties
     // Cria a label abaixo da imagem do login
@@ -58,6 +59,7 @@ class RegisterView: UIView {
         self.addSubview(underlineViewConfirmPassword)
         
         loginButton.addTarget(self, action: #selector(loginTap), for: .touchUpInside)
+        registerButton.addTarget(self, action: #selector(registerTap), for: .touchUpInside)
         NSLayoutConstraint.activate([
             imageLabel.widthAnchor.constraint(equalToConstant: 100),
             imageLabel.topAnchor.constraint(equalTo: self.topAnchor, constant: 228),
@@ -119,5 +121,10 @@ class RegisterView: UIView {
     @objc
     private func loginTap() {
         onLoginTap?()
+    }
+    
+    @objc
+    private func registerTap() {
+        onRegisterTap?()
     }
 }
