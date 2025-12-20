@@ -8,15 +8,7 @@
 import Foundation
 import UIKit
 
-class RegisterView: UIView {
-    //MARK: - Initialize
-    // Construtor da View
-    override init(frame: CGRect) {
-        super.init(frame: frame) // Chama o frame da superclasse
-        self.backgroundColor = .viewBackgroundColor // Define o background como branco
-        setupVisualElements() // Chama a função de inicialização dos componentes visuais na tela
-    }
-    
+class RegisterView: ViewDefault {
     //MARK: - Closures
     var onLoginTap: (() -> Void)?
     var onRegisterTap: (() -> Void)?
@@ -26,13 +18,21 @@ class RegisterView: UIView {
     var imageLabel = LabelDefault(text: "Entre com seu email e senha para se registrar.", font: UIFont.systemFont(ofSize: 22, weight: .regular))
     
     // Cria o campo de inserir e-mail
-    var emailTextField = TextFieldDefault(text: "E-mail")
+    var emailTextField = TextFieldDefault(text: "E-mail", keyboardType: .emailAddress, returnKeyType: .next)
     
     // Cria o campo de inserir senha
-    var passwordTextField = TextFieldDefault(text: "Senha")
+    var passwordTextField: TextFieldDefault = {
+       let textField = TextFieldDefault(text: "Senha", keyboardType: .emailAddress, returnKeyType: .next)
+        textField.isSecureTextEntry = true
+        return textField
+    }()
     
     // Cria o campo de inserir senha
-    var confirmPasswordTextField = TextFieldDefault(text: "Confirmar Senha")
+    var confirmPasswordTextField: TextFieldDefault = {
+        let textField = TextFieldDefault(text: "Confirmar Senha", keyboardType: .emailAddress, returnKeyType: .done)
+        textField.isSecureTextEntry = true
+        return textField
+    }()
     
     let underlineViewEmail = UnderlineDefault()
     
@@ -47,7 +47,11 @@ class RegisterView: UIView {
     var registerButton = ButtonDefault(text: "REGISTRAR")
     
     // Função para inserir os elemetos visuais na View
-    func setupVisualElements() {
+    override func setupVisualElements() {
+        super.setupVisualElements()
+        emailTextField.delegate = self
+        passwordTextField.delegate = self
+        confirmPasswordTextField.delegate = self
         self.addSubview(imageLabel)
         self.addSubview(emailTextField)
         self.addSubview(passwordTextField)
@@ -113,10 +117,6 @@ class RegisterView: UIView {
         ])
     }
     
-    required init?(coder: NSCoder) {
-        fatalError("init(coder:) has not been implemented")
-    }
-    
     //MARK: - Actions
     @objc
     private func loginTap() {
@@ -126,5 +126,19 @@ class RegisterView: UIView {
     @objc
     private func registerTap() {
         onRegisterTap?()
+    }
+}
+
+extension RegisterView: UITextFieldDelegate {
+    func textFieldShouldReturn(_ textField: UITextField) -> Bool {
+        if textField == emailTextField {
+            self.passwordTextField.becomeFirstResponder()
+        } else if textField == passwordTextField {
+            self.confirmPasswordTextField.becomeFirstResponder()
+        } else {
+            textField.resignFirstResponder()
+        }
+        
+        return true
     }
 }
