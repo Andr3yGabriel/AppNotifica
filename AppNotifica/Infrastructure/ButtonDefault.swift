@@ -20,7 +20,7 @@ class ButtonDefault: UIButton {
     
     private func initDefault(text: String) {
         self.setTitle(text, for: .normal)
-        self.layer.backgroundColor = UIColor(red: 0.369, green: 0.639, blue: 0.639, alpha: 1).cgColor
+        self.backgroundColor = .buttonBackgroundColor
         self.layer.cornerRadius = 14
         self.translatesAutoresizingMaskIntoConstraints = false
     }

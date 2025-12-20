@@ -20,4 +20,8 @@ extension UIColor {
     static var imageLabelBackgroundColor: UIColor {
         UIColor(named: "imageLabelBackgroundColor") ?? .lightGray
     }
+    
+    static var buttonBackgroundColor: UIColor {
+        UIColor(named: "buttonBackgroundColor") ?? .systemCyan
+    }
 }

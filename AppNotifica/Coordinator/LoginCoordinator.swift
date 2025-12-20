@@ -34,7 +34,7 @@ class LoginCoordinator: Coordinator {
     }
     
     func goToHome() {
-        let coordinator = HomeCoordinator(navigationController: self.navigationController)
+        let coordinator = TabBarCoordinator(navigationController: self.navigationController)
         coordinator.start()
     }
 }
