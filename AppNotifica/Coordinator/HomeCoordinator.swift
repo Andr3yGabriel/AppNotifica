@@ -34,4 +34,8 @@ class HomeCoordinator: Coordinator {
         let navigationNovaOcorrencia = UINavigationController(rootViewController: viewController)
         navigationController.present(navigationNovaOcorrencia, animated: true)
     }
+    
+    func continueAfterNovaOcorrencia() {
+        homeViewController.refreshData()
+    }
 }

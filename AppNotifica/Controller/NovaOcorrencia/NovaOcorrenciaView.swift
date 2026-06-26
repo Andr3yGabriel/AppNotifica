@@ -56,6 +56,7 @@ class NovaOcorrenciaView: ViewDefault {
         self.addSubview(underlineViewDescription)
         self.addSubview(underlineViewLocalization)
         self.addSubview(underlineViewStatus)
+        saveButton.addTarget(self, action: #selector(handleSave), for: .touchUpInside)
         
         NSLayoutConstraint.activate([
             image.heightAnchor.constraint(equalToConstant: 200),
@@ -124,5 +125,16 @@ class NovaOcorrenciaView: ViewDefault {
     
     func setImage(selectedImage: UIImage) {
         image.image = selectedImage
+    }
+    
+    @objc
+    func handleSave() {
+        let title = titleTextField.text ?? ""
+        let description = descriptionTextField.text ?? ""
+        let location = localizationTextField.text ?? ""
+        let status = statusTextField.text ?? ""
+        let ocorrencia = Ocorrencia(title: title, description: description, location: location, status: status)
+        
+        viewModel.didTapSave(ocorrencia: ocorrencia)
     }
 }

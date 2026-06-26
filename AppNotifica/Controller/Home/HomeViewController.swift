@@ -42,5 +42,11 @@ class HomeViewController: ViewControllerDefault {
         super.viewDidLoad()
         self.title = "Home"
         navigationItem.rightBarButtonItem = .init(title: "Add", style: .plain, target: self, action: #selector(handleAdd))
+        refreshData()
+    }
+    
+    func refreshData() {
+        viewModel.fetchData()
+        homeView.tableView.reloadData()
     }
 }
