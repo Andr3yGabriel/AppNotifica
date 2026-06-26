@@ -18,6 +18,19 @@ class HomeView: ViewDefault {
         
     }
     
+    //MARK: - Inits
+    
+    var viewModel: HomeViewModel
+    
+    init(viewModel: HomeViewModel) {
+        self.viewModel = viewModel
+        super.init(frame: .zero)
+    }
+    
+    @MainActor required init?(coder: NSCoder) {
+        fatalError("init(coder:) has not been implemented")
+    }
+    
     //MARK: - Actions
     
 }
